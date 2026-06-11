@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>平面設計服務 | 悅心創意</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #2a1f1f;
+    --ink-soft: #4a3a3a;
+    --ink-mute: #9a8a8a;
+    --paper: #fdf9f7;
+    --paper-warm: #f5ece6;
+    --accent: #DE766A;
+    --accent-light: #E9D5B6;
+    --accent-dark: #c25a50;
+    --red: #E47879;
+    --white: #ffffff;
+    --rule: rgba(222,118,106,0.2);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    padding: 28px 24px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #c25a50, #DE766A, #E9D5B6);
+  }
+  .logo-mark {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  header h1 {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-weight: 300;
+    font-size: 22px;
+    color: var(--white);
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+  header p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.15em;
+  }
+
+  /* ── NAV TABS ── */
+  .tab-nav {
+    display: flex;
+    overflow-x: auto;
+    background: var(--white);
+    border-bottom: 1px solid var(--rule);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .tab-nav::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: none;
+    padding: 14px 18px;
+    font-size: 12px;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-weight: 500;
+    color: var(--ink-mute);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .tab-btn.active { color: var(--accent-dark); border-bottom-color: var(--accent); }
+  .tab-btn.ai-tab.active { color: #E47879; border-bottom-color: #E47879; }
+
+  /* ── SECTIONS ── */
+  .section { display: none; padding: 0 0 60px; }
+  .section.active { display: block; }
+
+  /* ── SECTION HERO ── */
+  .section-hero {
+    padding: 32px 24px 28px;
+    background: var(--white);
+    margin-bottom: 20px;
+    position: relative;
+    border-bottom: 1px solid var(--rule);
+  }
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .section-hero h2 {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-weight: 300;
+    font-size: 20px;
+    color: var(--ink);
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  .section-hero p {
+    font-size: 12px;
+    color: var(--ink-mute);
+    line-height: 1.8;
+  }
+
+  /* ── PRICE CARD ── */
+  .price-list {
+    padding: 0 16px;
+  }
+  .price-card {
+    background: var(--white);
+    border-radius: 4px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+  .price-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 18px;
+    cursor: pointer;
+    gap: 12px;
+  }
+  .price-card-head.has-sub {
+    border-bottom: 1px solid var(--paper-warm);
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+    flex: 1;
+  }
+  .card-price {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 13px;
+    color: var(--accent-dark);
+    font-weight: 600;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .card-price .unit {
+    font-size: 10px;
+    font-family: 'Noto Sans TC', sans-serif;
+    color: var(--ink-mute);
+    font-weight: 400;
+    display: block;
+  }
+  .chevron {
+    font-size: 10px;
+    color: var(--accent);
+    transition: transform 0.25s;
+    margin-left: 4px;
+  }
+  .price-card.open .chevron { transform: rotate(180deg); }
+
+  .price-card-body {
+    display: none;
+    padding: 14px 18px 16px;
+    background: var(--paper);
+    border-top: 1px solid var(--rule);
+  }
+  .price-card.open .price-card-body { display: block; }
+
+  .sub-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+    gap: 12px;
+  }
+  .sub-item:last-child { border-bottom: none; }
+  .sub-label {
+    font-size: 13px;
+    color: var(--ink-soft);
+    flex: 1;
+  }
+  .sub-price {
+    font-size: 13px;
+    color: var(--accent-dark);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* special offer tag */
+  .offer-tag {
+    display: inline-flex;
+    align-items: center;
+    background: var(--accent-light);
+    color: var(--accent-dark);
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  /* note block */
+  .note-block {
+    margin: 16px 16px 0;
+    padding: 14px 16px;
+    background: rgba(181,134,90,0.07);
+    border-left: 2px solid var(--accent);
+    border-radius: 0 4px 4px 0;
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.85;
+  }
+  .note-block strong {
+    display: block;
+    color: var(--ink);
+    font-weight: 500;
+    margin-bottom: 6px;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+  }
+  .note-block li { margin-left: 14px; margin-bottom: 3px; }
+
+  /* ── PACKAGE SECTION ── */
+  .pkg-grid {
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .pkg-card {
+    background: var(--white);
+    border-radius: 4px;
+    border: 1px solid rgba(0,0,0,0.06);
+    overflow: hidden;
+  }
+  .pkg-card.highlight {
+    border-color: var(--accent);
+  }
+  .pkg-badge {
+    background: var(--ink);
+    color: var(--accent-light);
+    font-size: 10px;
+    padding: 6px 18px;
+    letter-spacing: 0.2em;
+    font-weight: 500;
+    text-align: center;
+  }
+  .pkg-card.highlight .pkg-badge {
+    background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+    color: var(--white);
+  }
+  .pkg-body {
+    padding: 18px 18px 20px;
+  }
+  .pkg-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+  .pkg-price-main {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .pkg-price-main .nt {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--ink-soft);
+    font-family: 'Noto Sans TC', sans-serif;
+  }
+  .pkg-price-main .period {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--ink-mute);
+    font-family: 'Noto Sans TC', sans-serif;
+  }
+  .pkg-sub-note {
+    font-size: 11px;
+    color: var(--ink-mute);
+    margin-top: 4px;
+    margin-bottom: 14px;
+  }
+  .pkg-divider {
+    height: 1px;
+    background: var(--paper-warm);
+    margin: 14px 0;
+  }
+  .pkg-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .pkg-features li {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.6;
+  }
+  .pkg-features li::before {
+    content: '—';
+    color: var(--accent);
+    flex-shrink: 0;
+    font-size: 11px;
+    margin-top: 2px;
+  }
+
+  /* banner packages grid */
+  .banner-grid {
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .banner-card {
+    background: var(--white);
+    border: 1px solid rgba(0,0,0,0.06);
+    border-radius: 4px;
+    padding: 16px 14px 18px;
+    text-align: center;
+  }
+  .banner-card.featured {
+    border-color: var(--accent);
+    background: linear-gradient(160deg, var(--white), rgba(181,134,90,0.04));
+  }
+  .banner-name {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-mute);
+    letter-spacing: 0.15em;
+    margin-bottom: 6px;
+  }
+  .banner-qty {
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--ink);
+    font-family: 'Noto Sans TC', sans-serif;
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+  .banner-qty span { font-size: 13px; font-weight: 400; }
+  .banner-price {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--accent-dark);
+    font-family: 'Noto Sans TC', sans-serif;
+  }
+  .banner-price .nt { font-size: 11px; font-family: 'Noto Sans TC'; font-weight: 400; }
+  .banner-orig {
+    font-size: 11px;
+    color: var(--ink-mute);
+    text-decoration: line-through;
+    margin-bottom: 2px;
+  }
+  .banner-save {
+    font-size: 10px;
+    color: var(--accent-dark);
+    background: var(--accent-light);
+    border-radius: 20px;
+    padding: 1px 8px;
+    display: inline-block;
+    margin-top: 6px;
+    font-weight: 500;
+  }
+  .banner-perks {
+    font-size: 10.5px;
+    color: var(--ink-mute);
+    margin-top: 8px;
+    line-height: 1.6;
+    text-align: left;
+  }
+
+  .biz-grid {
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .biz-row {
+    background: var(--white);
+    border: 1px solid rgba(0,0,0,0.06);
+    border-radius: 4px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .biz-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .biz-qty {
+    font-size: 11px;
+    color: var(--ink-mute);
+  }
+  .biz-price {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--accent-dark);
+    text-align: right;
+  }
+  .biz-avg {
+    font-size: 10px;
+    font-family: 'Noto Sans TC', sans-serif;
+    color: var(--ink-mute);
+    font-weight: 400;
+    display: block;
+  }
+  .biz-badge {
+    background: var(--ink);
+    color: var(--accent-light);
+    font-size: 9px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+    display: inline-block;
+  }
+
+  /* ── SOCIAL PACKAGE ── */
+  .social-tabs {
+    display: flex;
+    padding: 0 16px;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .social-tab {
+    flex: 1;
+    padding: 8px 0;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 500;
+    background: var(--white);
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 4px;
+    cursor: pointer;
+    color: var(--ink-soft);
+    transition: all 0.2s;
+  }
+  .social-tab.active {
+    background: var(--ink);
+    color: var(--accent-light);
+    border-color: var(--ink);
+  }
+
+  .social-plan { display: none; padding: 0 16px; }
+  .social-plan.active { display: block; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    padding: 32px 24px;
+    text-align: center;
+    margin-top: 40px;
+  }
+  footer .f-logo {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-weight: 300;
+    font-size: 16px;
+    color: var(--white);
+    letter-spacing: 0.15em;
+    margin-bottom: 6px;
+  }
+  footer p {
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+  }
+  .cta-btn {
+    display: inline-block;
+    padding: 12px 32px;
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent-light);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.25s;
+    text-decoration: none;
+  }
+  .cta-btn:hover {
+    background: var(--accent);
+    color: var(--white);
+  }
+  .divider-rule {
+    height: 1px;
+    background: var(--rule);
+    margin: 24px 16px 20px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-mark">Joyous F · 悅心創意</div>
+  <h1>越心・閱心・悅心</h1>
+  <p>Brand Visual · Print · Social</p>
+</header>
+
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="switchTab(this,'basic')">服務項目</button>
+  <button class="tab-btn ai-tab" onclick="switchTab(this,'ai')">AI 生圖急救方案</button>
+  <button class="tab-btn" onclick="switchTab(this,'news')">網路新聞聯播</button>
+  <button class="tab-btn" onclick="switchTab(this,'social')">社群方案</button>
+</nav>
+
+<!-- ────────── 單項報價 ────────── -->
+<section id="basic" class="section active">
+  <div class="section-hero">
+    <div class="section-label">Our Services</div>
+    <h2>服務項目</h2>
+    <p>依需求彈性組合，歡迎來詢</p>
+    <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--rule)">
+      <div style="font-size:10px;letter-spacing:0.2em;color:var(--accent);font-weight:500;margin-bottom:10px">SERVICE FLOW · 服務流程</div>
+      <div style="display:flex;align-items:flex-start;gap:0">
+        <div style="flex:1;text-align:center;position:relative">
+          <div style="position:absolute;right:-6px;top:12px;font-size:8px;color:var(--accent);opacity:0.5">▶</div>
+          <div style="width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;margin:0 auto 6px">1</div>
+          <div style="font-size:10px;color:var(--ink-soft);line-height:1.4">需求<br>溝通</div>
+        </div>
+        <div style="flex:1;text-align:center;position:relative">
+          <div style="position:absolute;right:-6px;top:12px;font-size:8px;color:var(--accent);opacity:0.5">▶</div>
+          <div style="width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;margin:0 auto 6px">2</div>
+          <div style="font-size:10px;color:var(--ink-soft);line-height:1.4">報價<br>確認</div>
+        </div>
+        <div style="flex:1;text-align:center;position:relative">
+          <div style="position:absolute;right:-6px;top:12px;font-size:8px;color:var(--accent);opacity:0.5">▶</div>
+          <div style="width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;margin:0 auto 6px">3</div>
+          <div style="font-size:10px;color:var(--ink-soft);line-height:1.4">素材<br>提供</div>
+        </div>
+        <div style="flex:1;text-align:center;position:relative">
+          <div style="position:absolute;right:-6px;top:12px;font-size:8px;color:var(--accent);opacity:0.5">▶</div>
+          <div style="width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;margin:0 auto 6px">4</div>
+          <div style="font-size:10px;color:var(--ink-soft);line-height:1.4">設計<br>製作</div>
+        </div>
+        <div style="flex:1;text-align:center">
+          <div style="width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--accent-light);font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;margin:0 auto 6px">5</div>
+          <div style="font-size:10px;color:var(--ink-soft);line-height:1.4">修改<br>交付</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="price-list">
+
+    <!-- LOGO -->
+    <div class="price-card">
+      <div class="price-card-head has-sub" onclick="toggleCard(this)">
+        <span class="card-title">LOGO 設計</span>
+        <div class="card-price">8,000 起<span class="unit">NT$ / 專案</span></div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="price-card-body">
+        <div class="sub-item"><span class="sub-label">起始報價</span><span class="sub-price">NT$8,000 起</span></div>
+        <div style="font-size:11px;color:var(--ink-mute);margin-top:4px;margin-bottom:12px">依複雜程度報價</div>
+        <div style="font-size:11px;letter-spacing:0.1em;color:var(--ink-mute);margin-bottom:8px;font-weight:500">交付內容</div>
+        <div style="display:flex;flex-direction:column;gap:5px;margin-bottom:12px">
+          <div style="font-size:12px;color:var(--ink-soft);display:flex;align-items:center;gap:6px"><span style="color:var(--accent);font-size:10px">—</span>彩色稿（Ai 或 PSD）原始檔一份</div>
+          <div style="font-size:12px;color:var(--ink-soft);display:flex;align-items:center;gap:6px"><span style="color:var(--accent);font-size:10px">—</span>黑白稿（Ai 或 PSD）原始檔一份</div>
+          <div style="font-size:12px;color:var(--ink-soft);display:flex;align-items:center;gap:6px"><span style="color:var(--accent);font-size:10px">—</span>彩色稿 JPG 檔一份</div>
+          <div style="font-size:12px;color:var(--ink-soft);display:flex;align-items:center;gap:6px"><span style="color:var(--accent);font-size:10px">—</span>黑白稿 JPG 檔一份</div>
+        </div>
+        <div style="height:1px;background:var(--rule);margin-bottom:10px"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div>
+            <div style="font-size:12px;font-weight:500;color:var(--ink)">商標註冊服務</div>
+            <div style="font-size:11px;color:var(--ink-mute);margin-top:2px">協助品牌商標申請與規劃</div>
+          </div>
+          <span style="font-size:12px;color:var(--accent-dark);font-weight:500;white-space:nowrap">另洽</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 廣告圖＋社群圖 -->
+    <div class="price-card">
+      <div class="price-card-head has-sub" onclick="toggleCard(this)">
+        <span class="card-title">廣告圖 / 社群圖設計</span>
+        <div class="card-price">
+          1,000 起
+          <span class="unit">NT$ / 張</span>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="price-card-body">
+        <div class="sub-item"><span class="sub-label">單張設計</span><span class="sub-price">NT$1,000 – 1,500</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;margin:4px 0;background:linear-gradient(90deg,rgba(222,118,106,0.1),rgba(233,213,182,0.15));border-radius:4px;border-left:3px solid var(--accent)">
+          <span style="font-size:13px;font-weight:500;color:var(--ink)">✦ 首次合作第一張</span>
+          <span style="font-size:15px;font-weight:600;color:var(--accent-dark)">NT$800</span>
+        </div>
+        <div class="sub-item"><span class="sub-label">多圖設計</span><span class="sub-price">NT$1,500 – 3,000</span></div>
+        <div class="sub-item"><span class="sub-label">同內容版型修改 Resize</span><span class="sub-price">NT$200 / 張</span></div>
+        <div class="sub-item"><span class="sub-label">文案撰寫 / 內容企劃</span><span class="sub-price">NT$500 / 篇</span></div>
+        <div style="font-size:11px;color:var(--ink-mute);margin-top:8px">交付 JPG 或 PNG 檔案</div>
+        <div style="font-size:11px;color:var(--ink-mute);margin-top:4px">手繪插圖、書法字體設計另報</div>
+        <a href="https://tengyao.notion.site/banner" target="_blank" style="display:inline-block;margin-top:10px;font-size:11px;color:var(--accent-dark);text-decoration:none;border-bottom:1px solid var(--accent-light)">查看案例 →</a>
+      </div>
+    </div>
+
+    <!-- 銷售頁/EDM -->
+    <div class="price-card">
+      <div class="price-card-head has-sub" onclick="toggleCard(this)">
+        <span class="card-title">商品銷售頁 / EDM / 長條說明圖</span>
+        <div class="card-price">
+          13,800 起
+          <span class="unit">NT$ / 專案</span>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="price-card-body">
+        <div class="sub-item"><span class="sub-label">靜態設計</span><span class="sub-price">NT$13,800 起</span></div>
+        <div class="sub-item"><span class="sub-label">動態 GIF</span><span class="sub-price">NT$18,800 起</span></div>
+        <div style="font-size:11px;color:var(--ink-mute);margin-top:8px">依預算選擇風格，需細節溝通</div>
+        <div style="font-size:11px;color:var(--ink-mute);margin-top:4px">手繪插圖、書法字體設計另報</div>
+        <a href="https://drive.google.com/drive/folders/1XezkXe12JH2UMGHsNsZpoutV93oUEgvU?usp=sharing" target="_blank" style="display:inline-block;margin-top:10px;font-size:11px;color:var(--accent-dark);text-decoration:none;border-bottom:1px solid var(--accent-light)">查看案例 →</a>
+      </div>
+    </div>
+
+    <!-- 印刷物 -->
+    <div class="price-card">
+      <div class="price-card-head has-sub" onclick="toggleCard(this)">
+        <span class="card-title">印刷物設計</span>
+        <div class="card-price">
+          3,000 起
+          <span class="unit">NT$ / 件</span>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="price-card-body">
+        <div class="sub-item"><span class="sub-label">主視覺＋3 尺寸刊物</span><span class="sub-price">NT$8,000</span></div>
+        <div class="sub-item"><span class="sub-label">單面設計</span><span class="sub-price">NT$3,000</span></div>
+        <div class="sub-item"><span class="sub-label">三折頁</span><span class="sub-price">NT$4,000 – 6,800</span></div>
+        <div class="sub-item"><span class="sub-label">包裝設計（含刀模規劃）</span><span class="sub-price">NT$14,000 – 20,000</span></div>
+        <div style="font-size:11px;color:var(--ink-mute);margin-top:8px">需詳細溝通規格，包裝依風格細節調整</div>
+        <div style="font-size:11px;color:var(--ink-mute);margin-top:4px">手繪插圖、書法字體設計另報</div>
+      </div>
+    </div>
+
+
+    <!-- 商品精修（客戶供圖） -->
+    <div class="price-card">
+      <div class="price-card-head has-sub" onclick="toggleCard(this)">
+        <span class="card-title">商品精修</span>
+        <div class="card-price">
+          500 – 800
+          <span class="unit">NT$ / 張</span>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="price-card-body">
+        <div class="sub-item"><span class="sub-label">基礎去背調色</span><span class="sub-price">NT$500 / 張</span></div>
+        <div class="sub-item"><span class="sub-label">商品精修</span><span class="sub-price">NT$800 / 張</span></div>
+        <div style="font-size:11px;color:var(--ink-mute);margin-top:8px">客戶提供圖檔，依難易度報價</div>
+      </div>
+    </div>
+
+    <!-- SHOTAI 商品拍攝＋AI精修 -->
+    <div class="price-card">
+      <div class="price-card-head has-sub" onclick="toggleCard(this)">
+        <span class="card-title">SHOTAI（商品拍攝＋AI 精修服務）</span>
+        <div class="card-price">
+          19,200 / 36,000
+          <span class="unit">NT$ / 專案</span>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="price-card-body">
+        <div style="font-size:12px;color:var(--ink-soft);line-height:1.9;margin-bottom:12px">
+          <div style="margin-bottom:5px"><span style="font-weight:500;color:var(--ink)">拍攝流程</span>　手機拍攝 → AI 視覺場景建構 → 實拍白背景 → 去背調色 → 產品精修圖</div>
+          <div><span style="font-weight:500;color:var(--ink)">輸出尺寸</span>　1:1 / 4:5 / 9:16 / 16:9 符合廣告投放規格</div>
+        </div>
+        <div style="height:1px;background:var(--rule);margin:10px 0"></div>
+        <div style="font-size:11px;letter-spacing:0.1em;color:var(--ink-mute);margin-bottom:8px;font-weight:500">方案費用</div>
+        <div class="sub-item"><span class="sub-label">Basic 方案</span><span class="sub-price">NT$19,200</span></div>
+        <div style="font-size:11px;color:var(--ink-mute);padding:2px 0 4px 0">單圖 1 款、最多 3 款產品．最長邊 60cm</div>
+        <div style="font-size:11px;color:var(--ink-mute);padding:0 0 10px 0">AI 場景建構＋獨家白背景攝影棚＋專業後製，每款交付後製產品精修圖 6 張、白背景產品圖各 1 張、去背產品圖各 1 張</div>
+        <div class="sub-item"><span class="sub-label">Pro 方案</span><span class="sub-price">NT$36,000</span></div>
+        <div style="font-size:11px;color:var(--ink-mute);padding:2px 0 4px 0">單圖 1 款、最多 4 款產品．最長邊 60cm</div>
+        <div style="font-size:11px;color:var(--ink-mute);padding:0 0 10px 0">AI 場景建構＋獨家白背景攝影棚＋專業後製，每款交付後製產品精修圖 12 張、白背景產品圖各 1 張、去背產品圖各 1 張</div>
+        <div style="height:1px;background:var(--rule);margin:4px 0 10px"></div>
+        <div style="font-size:12px;color:var(--accent-dark);font-weight:500">＋ 可加購廣告圖設計 NT$800 / 張</div>
+        <div style="height:1px;background:var(--rule);margin:12px 0"></div>
+        <a href="https://drive.google.com/file/d/1WDmvOsEtwpuZ1pwo8ieBQXufKCliaE_4/view?usp=drive_link" target="_blank" style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--paper);border-radius:4px;border:1px solid var(--rule);text-decoration:none;">
+          <span style="font-size:12px;font-weight:500;color:var(--ink)">完整服務介紹</span>
+          <span style="font-size:12px;color:var(--accent-dark)">查看 →</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 影音服務 -->
+    <div class="price-card">
+      <div class="price-card-head has-sub" onclick="toggleCard(this)">
+        <span class="card-title">商業短影音 / 影像全案整合服務</span>
+        <div class="card-price">
+          8,800 起
+          <span class="unit">NT$ / 支</span>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="price-card-body">
+        <div style="font-size:12px;color:var(--ink-soft);line-height:1.9;margin-bottom:12px">
+          <div style="margin-bottom:6px"><span style="font-weight:500;color:var(--ink)">前置期</span>　精準市場定位與主題定調，打磨直擊用戶心智的腳本。</div>
+          <div style="margin-bottom:6px"><span style="font-weight:500;color:var(--ink)">執行期</span>　專業團隊現場調度拍攝，精準捕捉品牌高光時刻。</div>
+          <div><span style="font-weight:500;color:var(--ink)">後製期</span>　後製精剪、節奏優化與社群引爆文案發想，實現高轉發、高黏著的內容輸出。</div>
+        </div>
+        <div style="height:1px;background:var(--rule);margin:12px 0"></div>
+        <div style="font-size:11px;letter-spacing:0.1em;color:var(--ink-mute);margin-bottom:4px;font-weight:500">純剪輯服務</div><div style="font-size:11px;color:var(--accent-dark);margin-bottom:8px">可試剪（附浮水印）</div>
+        <div class="sub-item"><span class="sub-label">0 – 30 秒剪輯</span><span class="sub-price">NT$500 / 支</span></div>
+        <div class="sub-item"><span class="sub-label">30 – 60 秒剪輯</span><span class="sub-price">NT$800 / 支</span></div>
+        <div style="font-size:11px;color:var(--ink-mute);margin-top:8px">含素材整理＋片段剪輯＋音樂音效＋標題字幕</div>
+      </div>
+    </div>
+
+  </div>
+
+
+</section>
+
+<!-- ────────── AI 轉印刷檔 ────────── -->
+<section id="ai" class="section">
+
+  <div style="background:linear-gradient(135deg,#1a1a1a 60%,#3a1020);padding:32px 24px 28px;margin-bottom:0;position:relative;overflow:hidden">
+    <div style="position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(232,71,122,0.2),transparent 70%);pointer-events:none"></div>
+    <div style="font-size:10px;letter-spacing:0.35em;color:#E47879;text-transform:uppercase;margin-bottom:8px;font-weight:500">AI Image · Print Ready</div>
+    <h2 style="font-family:'Noto Sans TC',sans-serif;font-weight:300;font-size:20px;color:#fff;margin-bottom:8px;letter-spacing:0.04em">AI 影像轉印刷檔</h2>
+    <p style="font-size:12px;color:rgba(255,255,255,0.5);line-height:1.8">AI 生成圖無法送印？文字變形、解析度不足<br>交給我們，完整修復，可直接印刷使用</p>
+  </div>
+
+  <div style="background:var(--white);padding:20px 16px;margin-bottom:16px;border-bottom:1px solid var(--rule)">
+    <div style="font-size:11px;letter-spacing:0.2em;color:var(--ink-mute);margin-bottom:14px;font-weight:500">COMMON PROBLEMS · 常見問題</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div style="background:var(--paper);border-radius:4px;padding:12px;border-left:2px solid rgba(232,71,122,0.35)">
+        <div style="font-size:16px;margin-bottom:4px">🔴</div>
+        <div style="font-size:11.5px;color:var(--ink-soft);line-height:1.5">印刷廠退件<br>色彩模式、規格不符</div>
+      </div>
+      <div style="background:var(--paper);border-radius:4px;padding:12px;border-left:2px solid rgba(232,71,122,0.35)">
+        <div style="font-size:16px;margin-bottom:4px">🔴</div>
+        <div style="font-size:11.5px;color:var(--ink-soft);line-height:1.5">文字缺筆破損<br>漏字、符號錯亂</div>
+      </div>
+      <div style="background:var(--paper);border-radius:4px;padding:12px;border-left:2px solid rgba(232,71,122,0.35)">
+        <div style="font-size:16px;margin-bottom:4px">🔴</div>
+        <div style="font-size:11.5px;color:var(--ink-soft);line-height:1.5">解析度不足<br>72dpi 印出來模糊</div>
+      </div>
+      <div style="background:var(--paper);border-radius:4px;padding:12px;border-left:2px solid rgba(232,71,122,0.35)">
+        <div style="font-size:16px;margin-bottom:4px">🔴</div>
+        <div style="font-size:11.5px;color:var(--ink-soft);line-height:1.5">圖面縫隙破圖<br>邊緣雜訊放大現形</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:var(--white);padding:20px 16px;margin-bottom:16px;border-bottom:1px solid var(--rule)">
+    <div style="font-size:11px;letter-spacing:0.2em;color:var(--ink-mute);margin-bottom:14px;font-weight:500">WHAT WE DO · 我們幫你處理</div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:flex-start;gap:14px;background:var(--paper);border-radius:4px;padding:14px 16px;border:1px solid rgba(0,0,0,0.05)">
+        <div style="width:36px;height:36px;border-radius:8px;background:#fceaea;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">🖼️</div>
+        <div><div style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:2px">高清優化</div><div style="font-size:11.5px;color:var(--ink-mute);line-height:1.6">AI 超解析技術，72dpi → 300dpi，提升解析度與細節清晰度</div></div>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:14px;background:var(--paper);border-radius:4px;padding:14px 16px;border:1px solid rgba(0,0,0,0.05)">
+        <div style="width:36px;height:36px;border-radius:8px;background:#fceaea;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">✏️</div>
+        <div><div style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:2px">文字重建</div><div style="font-size:11.5px;color:var(--ink-mute);line-height:1.6">重描缺損筆劃、補齊漏字、修正符號，文字完整可編輯</div></div>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:14px;background:var(--paper);border-radius:4px;padding:14px 16px;border:1px solid rgba(0,0,0,0.05)">
+        <div style="width:36px;height:36px;border-radius:8px;background:#fceaea;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">🎨</div>
+        <div><div style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:2px">圖像重製</div><div style="font-size:11.5px;color:var(--ink-mute);line-height:1.6">保留原有元素，修復縫隙、破圖，重製更精準</div></div>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:14px;background:var(--paper);border-radius:4px;padding:14px 16px;border:1px solid rgba(0,0,0,0.05)">
+        <div style="width:36px;height:36px;border-radius:8px;background:#fceaea;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">🖨️</div>
+        <div><div style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:2px">印刷就緒</div><div style="font-size:11.5px;color:var(--ink-mute);line-height:1.6">CMYK 轉換、出血裁切線設定，完整符合印刷廠標準</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:var(--white);padding:20px 16px 24px;margin-bottom:16px;border-bottom:1px solid var(--rule)">
+    <div style="font-size:11px;letter-spacing:0.2em;color:var(--ink-mute);margin-bottom:18px;font-weight:500;text-align:center">3 STEPS · 三步驟快速完成</div>
+    <div style="display:flex;align-items:flex-start;gap:0">
+      <div style="flex:1;text-align:center;position:relative">
+        <div style="position:absolute;right:-6px;top:14px;font-size:9px;color:#DE766A;opacity:0.5">▶</div>
+        <div style="width:28px;height:28px;border-radius:50%;background:#DE766A;color:#fff;font-size:12px;font-weight:500;display:flex;align-items:center;justify-content:center;margin:0 auto 8px">1</div>
+        <div style="font-size:11px;color:var(--ink-soft);line-height:1.5">提供 AI 影像<br>上傳檔案</div>
+      </div>
+      <div style="flex:1;text-align:center;position:relative">
+        <div style="position:absolute;right:-6px;top:14px;font-size:9px;color:#DE766A;opacity:0.5">▶</div>
+        <div style="width:28px;height:28px;border-radius:50%;background:#DE766A;color:#fff;font-size:12px;font-weight:500;display:flex;align-items:center;justify-content:center;margin:0 auto 8px">2</div>
+        <div style="font-size:11px;color:var(--ink-soft);line-height:1.5">專業轉檔<br>優化影像文字</div>
+      </div>
+      <div style="flex:1;text-align:center">
+        <div style="width:28px;height:28px;border-radius:50%;background:#DE766A;color:#fff;font-size:12px;font-weight:500;display:flex;align-items:center;justify-content:center;margin:0 auto 8px">3</div>
+        <div style="font-size:11px;color:var(--ink-soft);line-height:1.5">收到成品<br>直接送印使用</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:0 16px;margin-bottom:16px">
+    <div style="font-size:11px;letter-spacing:0.2em;color:var(--ink-mute);margin-bottom:14px;font-weight:500">PRICING · 服務費用</div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+
+      <div style="background:var(--white);border-radius:4px;border:1px solid rgba(0,0,0,0.06);overflow:hidden">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;gap:10px">
+          <span style="font-size:13px;font-weight:500;color:var(--ink);flex:1">基礎轉檔優化</span>
+          <div style="text-align:right"><div style="font-family:'Noto Sans TC',sans-serif;font-size:15px;font-weight:600;color:#E47879;white-space:nowrap">NT$150 起</div><div style="font-size:10px;color:var(--ink-mute)">/張</div></div>
+        </div>
+        <div style="padding:10px 16px 14px;background:var(--paper);border-top:1px solid rgba(232,71,122,0.1);font-size:12px;color:var(--ink-soft);line-height:1.8">解析度提升＋CMYK 轉換＋出血設定<br>適合圖面較單純、無複雜文字的 AI 圖</div>
+      </div>
+
+      <div style="background:var(--white);border-radius:4px;border:1px solid rgba(0,0,0,0.06);overflow:hidden">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;gap:10px">
+          <span style="font-size:13px;font-weight:500;color:var(--ink);flex:1">文字重建＋圖面修復</span>
+          <div style="text-align:right"><div style="font-family:'Noto Sans TC',sans-serif;font-size:15px;font-weight:600;color:#E47879;white-space:nowrap">NT$500 起</div><div style="font-size:10px;color:var(--ink-mute)">/張</div></div>
+        </div>
+        <div style="padding:10px 16px 14px;background:var(--paper);border-top:1px solid rgba(232,71,122,0.1);font-size:12px;color:var(--ink-soft);line-height:1.8">含文字重描、補字、圖面縫隙修復<br>適合有標題文字、說明文案的 AI 影像</div>
+      </div>
+
+      <div style="background:var(--white);border-radius:4px;border:1px solid rgba(232,71,122,0.3);overflow:hidden">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;gap:10px">
+          <span style="font-size:13px;font-weight:500;color:var(--ink);flex:1">完整重製</span>
+          <div style="text-align:right"><div style="font-family:'Noto Sans TC',sans-serif;font-size:15px;font-weight:600;color:#E47879;white-space:nowrap">NT$1,000 起</div><div style="font-size:10px;color:var(--ink-mute)">/張</div></div>
+        </div>
+        <div style="padding:10px 16px 14px;background:var(--paper);border-top:1px solid rgba(232,71,122,0.1);font-size:12px;color:var(--ink-soft);line-height:1.8">保留視覺風格與元素，全圖重製為高清可編輯稿<br>適合複雜排版、多圖層或需完整保留原稿元素者</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div style="margin:0 16px;padding:22px 20px;background:linear-gradient(120deg,#1a1a1a,#2e1020);border-radius:4px;text-align:center;position:relative;overflow:hidden">
+    <div style="position:absolute;bottom:-30px;right:-30px;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle,rgba(232,71,122,0.25),transparent 70%)"></div>
+    <div style="font-family:'Noto Sans TC',sans-serif;font-size:13px;color:rgba(255,255,255,0.6);margin-bottom:4px">最低一張只要</div>
+    <div style="font-family:'Noto Sans TC',sans-serif;font-size:42px;font-weight:600;color:#fff;line-height:1">150<span style="font-size:18px;color:#E47879"> 元</span></div>
+    <div style="font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:0.1em;margin-top:8px">依圖面複雜度報價，歡迎傳圖詢問</div>
+  </div>
+
+  <div class="note-block" style="margin-top:20px">
+    <strong>交付內容</strong>
+    <ul>
+      <li>印刷用 PDF 檔</li>
+      <li>高解析度 JPG（300dpi，CMYK）</li>
+      <li>印刷版＋電子版同時提供（可加購）</li>
+      <li>Canva 設計稿同樣可處理</li>
+    </ul>
+  </div>
+
+</section>
+
+<!-- ────────── 網路新聞聯播 ────────── -->
+<section id="news" class="section">
+
+  <div class="section-hero">
+    <div class="section-label">Press Release Distribution</div>
+    <h2>網路新聞聯播</h2>
+    <p>品牌曝光、口碑建立，精準觸及目標受眾<br>報價均未稅</p>
+  </div>
+
+  <!-- 四大價值 -->
+  <div style="background:var(--white);padding:20px 16px 22px;margin-bottom:16px;border-bottom:1px solid var(--rule)">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div style="padding:12px;background:var(--paper);border-radius:4px;border-top:2px solid var(--accent)">
+        <div style="font-size:12px;font-weight:500;color:var(--ink);margin-bottom:4px">品牌知名度</div>
+        <div style="font-size:11px;color:var(--ink-mute);line-height:1.6">透過正面報導，為品牌加分</div>
+      </div>
+      <div style="padding:12px;background:var(--paper);border-radius:4px;border-top:2px solid var(--accent)">
+        <div style="font-size:12px;font-weight:500;color:var(--ink);margin-bottom:4px">引發流量</div>
+        <div style="font-size:11px;color:var(--ink-mute);line-height:1.6">透過新聞引導，讓網站流量提升</div>
+      </div>
+      <div style="padding:12px;background:var(--paper);border-radius:4px;border-top:2px solid var(--accent)">
+        <div style="font-size:12px;font-weight:500;color:var(--ink);margin-bottom:4px">議題廣告行銷</div>
+        <div style="font-size:11px;color:var(--ink-mute);line-height:1.6">新品發表、產品分享、活動告知</div>
+      </div>
+      <div style="padding:12px;background:var(--paper);border-radius:4px;border-top:2px solid var(--accent)">
+        <div style="font-size:12px;font-weight:500;color:var(--ink);margin-bottom:4px">行銷重要素材</div>
+        <div style="font-size:11px;color:var(--ink-mute);line-height:1.6">新聞報導絕對是提升價值的最佳素材</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 刊登流程 -->
+  <div style="background:var(--white);padding:20px 16px 22px;margin-bottom:16px;border-bottom:1px solid var(--rule)">
+    <div style="font-size:11px;letter-spacing:0.2em;color:var(--ink-mute);margin-bottom:14px;font-weight:500">PROCESS · 刊登流程</div>
+    <div style="display:flex;align-items:flex-start;gap:0">
+      <div style="flex:1;text-align:center;position:relative">
+        <div style="position:absolute;right:-6px;top:12px;font-size:8px;color:var(--accent);opacity:0.5">▶</div>
+        <div style="width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;margin:0 auto 6px">1</div>
+        <div style="font-size:10px;color:var(--ink-soft);line-height:1.4;padding:0 2px">電訪撰稿<br>提供產業介紹</div>
+      </div>
+      <div style="flex:1;text-align:center;position:relative">
+        <div style="position:absolute;right:-6px;top:12px;font-size:8px;color:var(--accent);opacity:0.5">▶</div>
+        <div style="width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;margin:0 auto 6px">2</div>
+        <div style="font-size:10px;color:var(--ink-soft);line-height:1.4;padding:0 2px">稿件確認<br>協調露出時間</div>
+      </div>
+      <div style="flex:1;text-align:center">
+        <div style="width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--accent-light);font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;margin:0 auto 6px">3</div>
+        <div style="font-size:10px;color:var(--ink-soft);line-height:1.4;padding:0 2px">提供媒體<br>截圖與網址連結</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 套組方案 -->
+  <div style="padding:0 16px;margin-bottom:6px">
+    <div style="font-size:11px;letter-spacing:0.2em;color:var(--ink-mute);margin-bottom:14px;font-weight:500">BUNDLE PLANS · 聯播套組方案</div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+
+      <!-- 基礎入門 熱銷 -->
+      <div style="background:var(--white);border-radius:4px;border:1px solid var(--accent);overflow:hidden">
+        <div style="background:var(--accent);padding:4px 14px;display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:10px;font-weight:500;color:#fff;letter-spacing:0.1em">🔥 熱銷方案</span>
+        </div>
+        <div style="padding:14px 16px">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+            <div style="flex:1">
+              <div style="font-size:13px;font-weight:500;color:var(--ink)">基礎入門</div>
+              <div style="font-size:11px;color:var(--ink-mute);margin-top:2px">15 網聯播</div>
+              <div style="font-size:11px;color:var(--ink-soft);margin-top:6px;line-height:1.6"><span style="color:var(--accent-dark);font-weight:500">Yahoo奇摩新聞</span>、Yam蕃薯藤、PCHome新聞、奧丁丁新聞、台北郵報、全國大小事、樂新聞、LTVS、走遊、24H找新聞、商訊快報、旅食樂、酷吧生活網、洞見新聞、大時事等串流網</div>
+            </div>
+            <div style="font-family:'Noto Sans TC',sans-serif;font-size:16px;font-weight:600;color:var(--accent-dark);white-space:nowrap;padding-top:2px">NT$12,000</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 小資選擇 -->
+      <div style="background:var(--white);border-radius:4px;border:1px solid rgba(0,0,0,0.06);overflow:hidden">
+        <div style="padding:14px 16px">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+            <div style="flex:1">
+              <div style="font-size:13px;font-weight:500;color:var(--ink)">小資選擇</div>
+              <div style="font-size:11px;color:var(--ink-mute);margin-top:2px">15 網聯播</div>
+              <div style="font-size:11px;color:var(--ink-soft);margin-top:6px;line-height:1.6"><span style="color:var(--accent-dark);font-weight:500">LINE Today、Yahoo奇摩新聞</span>、Yam蕃薯藤、PCHome新聞、奧丁丁新聞、台北郵報、全國大小事、樂新聞、LTVS、走遊、24H找新聞、商訊快報、旅食樂、酷吧生活網、洞見新聞、大時事等串流網</div>
+            </div>
+            <div style="font-family:'Noto Sans TC',sans-serif;font-size:16px;font-weight:600;color:var(--accent-dark);white-space:nowrap;padding-top:2px">NT$18,000</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 經濟方案 -->
+      <div style="background:var(--white);border-radius:4px;border:1px solid rgba(0,0,0,0.06);overflow:hidden">
+        <div style="padding:14px 16px">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+            <div style="flex:1">
+              <div style="font-size:13px;font-weight:500;color:var(--ink)">經濟方案</div>
+              <div style="font-size:11px;color:var(--ink-mute);margin-top:2px">20 網聯播</div>
+              <div style="font-size:11px;color:var(--ink-soft);margin-top:6px;line-height:1.6"><span style="color:var(--accent-dark);font-weight:500">經濟日報、Yahoo奇摩新聞</span>、Yam蕃薯藤、PCHome新聞、奧丁丁新聞、台北郵報、全國大小事、樂新聞、LTVS、走遊、24H找新聞、商訊快報、旅食樂、酷吧生活網、洞見新聞、大時事等串流網</div>
+            </div>
+            <div style="font-family:'Noto Sans TC',sans-serif;font-size:16px;font-weight:600;color:var(--accent-dark);white-space:nowrap;padding-top:2px">NT$26,000</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 雙報報喜 熱銷 -->
+      <div style="background:var(--white);border-radius:4px;border:1px solid var(--accent);overflow:hidden">
+        <div style="background:var(--accent);padding:4px 14px;display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:10px;font-weight:500;color:#fff;letter-spacing:0.1em">🔥 熱銷方案</span>
+        </div>
+        <div style="padding:14px 16px">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+            <div style="flex:1">
+              <div style="font-size:13px;font-weight:500;color:var(--ink)">雙報報喜</div>
+              <div style="font-size:11px;color:var(--ink-mute);margin-top:2px">15 網聯播</div>
+              <div style="font-size:11px;color:var(--ink-soft);margin-top:6px;line-height:1.6"><span style="color:var(--accent-dark);font-weight:500">工商日報、經濟日報</span>、Yahoo奇摩新聞、Yam蕃薯藤、PCHome新聞、奧丁丁新聞、台北郵報、LTVS、走遊、24H找新聞、商訊快報、旅食樂、酷吧生活網、洞見新聞、大時事、新頭條等串流網</div>
+            </div>
+            <div style="font-family:'Noto Sans TC',sans-serif;font-size:16px;font-weight:600;color:var(--accent-dark);white-space:nowrap;padding-top:2px">NT$35,000</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 醫舉成名 -->
+      <div style="background:var(--white);border-radius:4px;border:1px solid rgba(0,0,0,0.06);overflow:hidden">
+        <div style="padding:14px 16px">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;gap:6px">
+                <div style="font-size:13px;font-weight:500;color:var(--ink)">醫舉成名</div>
+                <span style="font-size:9px;background:#e8474720;color:#c0392b;padding:1px 6px;border-radius:20px;font-weight:500">醫療業專屬</span>
+              </div>
+              <div style="font-size:11px;color:var(--ink-mute);margin-top:2px">12 網聯播</div>
+              <div style="font-size:11px;color:var(--ink-soft);margin-top:6px;line-height:1.6">健康好生活、健康EZGO、全國大小事、商訊快報、酷吧生活網、洞見新聞、大時事、E創傳媒、勢傳媒、探即新聞、邁思傳媒等最少 12 個媒體露出</div>
+            </div>
+            <div style="font-family:'Noto Sans TC',sans-serif;font-size:16px;font-weight:600;color:var(--accent-dark);white-space:nowrap;padding-top:2px">NT$48,000</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 豪氣優選 -->
+      <div style="background:var(--white);border-radius:4px;border:1px solid rgba(0,0,0,0.06);overflow:hidden">
+        <div style="padding:14px 16px">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+            <div style="flex:1">
+              <div style="font-size:13px;font-weight:500;color:var(--ink)">豪氣優選</div>
+              <div style="font-size:11px;color:var(--ink-mute);margin-top:2px">20 網聯播（選2）</div>
+              <div style="font-size:11px;color:var(--ink-soft);margin-top:6px;line-height:1.6"><span style="color:var(--accent-dark);font-weight:500">東森 / 中天 / 民視 / 三立 / 今日新聞</span>　選 2 組＋18 組小型新聞網</div>
+            </div>
+            <div style="font-family:'Noto Sans TC',sans-serif;font-size:16px;font-weight:600;color:var(--accent-dark);white-space:nowrap;padding-top:2px">NT$60,000</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 單篇加購 -->
+  <div style="padding:0 16px;margin-bottom:16px">
+    <div style="font-size:11px;letter-spacing:0.2em;color:var(--ink-mute);margin:20px 0 12px;font-weight:500">SINGLE OUTLET · 單篇加購</div>
+    <div style="background:var(--white);border-radius:4px;border:1px solid rgba(0,0,0,0.06);overflow:hidden">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid rgba(0,0,0,0.04);border-right:1px solid rgba(0,0,0,0.04)"><span style="font-size:12px;color:var(--ink-soft)">LINE TODAY</span><span style="font-size:12px;font-weight:500;color:var(--accent-dark)">NT$12,000</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid rgba(0,0,0,0.04)"><span style="font-size:12px;color:var(--ink-soft)">波波黛麗</span><span style="font-size:12px;font-weight:500;color:var(--accent-dark)">NT$20,000</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid rgba(0,0,0,0.04);border-right:1px solid rgba(0,0,0,0.04)"><span style="font-size:12px;color:var(--ink-soft)">工商時報</span><span style="font-size:12px;font-weight:500;color:var(--accent-dark)">NT$13,000</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid rgba(0,0,0,0.04)"><span style="font-size:12px;color:var(--ink-soft)">經濟日報</span><span style="font-size:12px;font-weight:500;color:var(--accent-dark)">NT$13,000</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid rgba(0,0,0,0.04);border-right:1px solid rgba(0,0,0,0.04)"><span style="font-size:12px;color:var(--ink-soft)">風傳媒</span><span style="font-size:12px;font-weight:500;color:var(--accent-dark)">NT$15,000</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid rgba(0,0,0,0.04)"><span style="font-size:12px;color:var(--ink-soft)">TVBS 新聞</span><span style="font-size:12px;font-weight:500;color:var(--accent-dark)">NT$40,000</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid rgba(0,0,0,0.04);border-right:1px solid rgba(0,0,0,0.04)"><span style="font-size:12px;color:var(--ink-soft)">民視新聞網</span><span style="font-size:12px;font-weight:500;color:var(--accent-dark)">NT$25,000</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid rgba(0,0,0,0.04)"><span style="font-size:12px;color:var(--ink-soft)">壹蘋新聞網</span><span style="font-size:12px;font-weight:500;color:var(--accent-dark)">NT$22,000</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid rgba(0,0,0,0.04);border-right:1px solid rgba(0,0,0,0.04)"><span style="font-size:12px;color:var(--ink-soft)">ET TODAY 新聞雲</span><span style="font-size:12px;font-weight:500;color:var(--accent-dark)">NT$40,000</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px"><span style="font-size:12px;color:var(--ink-soft)">鏡周刊 / 鏡新聞</span><span style="font-size:12px;font-weight:500;color:var(--accent-dark)">NT$38,000</span></div>
+      </div>
+    </div>
+    <div style="font-size:11px;color:var(--ink-mute);margin-top:8px">以上為部分平台，可另洽購買其他新聞平台曝光管道</div>
+  </div>
+
+  <!-- 完整介紹連結 -->
+  <div style="padding:0 16px;margin-bottom:16px">
+    <a href="https://drive.google.com/file/d/1ndqSJ4ODOyLKN5htPqvFa7Xb9EPMA8uM/view?usp=drive_link" target="_blank" style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--white);border-radius:4px;border:1px solid var(--rule);text-decoration:none;">
+      <div>
+        <div style="font-size:13px;font-weight:500;color:var(--ink)">2026 新聞播報完整介紹</div>
+        <div style="font-size:11px;color:var(--ink-mute);margin-top:2px">包含完整媒體頻道與方案說明</div>
+      </div>
+      <span style="font-size:13px;color:var(--accent-dark);white-space:nowrap">查看 →</span>
+    </a>
+  </div>
+
+  <!-- 備註 -->
+  <div style="margin:0 16px;padding:14px 16px;background:rgba(222,118,106,0.07);border-left:2px solid var(--accent);border-radius:0 4px 4px 0;font-size:12px;color:var(--ink-soft);line-height:2">
+    <div>1. 以上方案均不含新聞稿撰寫，新聞稿採電訪方式，<span style="color:var(--accent-dark);font-weight:500">NT$3,000 / 篇（未稅）</span></div>
+    <div>2. 醫療相關產業（保健、生技、醫美）屬特殊行業，方案費用另洽</div>
+    <div>3. 除簡報內容平台，可另洽購買各新聞平台曝光管道</div>
+  </div>
+
+</section>
+
+<!-- ────────── 社群方案 ────────── -->
+<section id="social" class="section">
+
+  <div class="section-hero">
+    <div class="section-label">Social Media Management</div>
+    <h2>社群經營方案</h2>
+    <p>專業代操服務，打造品牌社群影響力</p>
+  </div>
+
+  <div style="padding:0 16px;display:flex;flex-direction:column;gap:14px;margin-bottom:40px">
+
+    <!-- Facebook -->
+    <a href="https://joyousf.github.io/FB-Saleskit/" target="_blank" style="text-decoration:none">
+      <div style="background:var(--white);border-radius:4px;border:1px solid rgba(0,0,0,0.06);overflow:hidden;transition:box-shadow 0.2s">
+        <div style="height:4px;background:linear-gradient(90deg,#1877F2,#42A5F5)"></div>
+        <div style="padding:18px 18px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <div>
+            <div style="font-size:10px;letter-spacing:0.2em;color:#1877F2;font-weight:500;margin-bottom:6px">FACEBOOK</div>
+            <div style="font-size:16px;font-weight:500;color:var(--ink);margin-bottom:4px">Facebook 經營方案</div>
+            <div style="font-size:12px;color:var(--ink-mute)">粉絲專頁代操・內容規劃・廣告投放</div>
+          </div>
+          <div style="width:36px;height:36px;border-radius:50%;background:#E8F0FE;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <span style="font-size:18px">f</span>
+          </div>
+        </div>
+        <div style="padding:0 18px 14px;display:flex;align-items:center;justify-content:flex-end;gap:4px">
+          <span style="font-size:12px;color:#1877F2;font-weight:500">查看方案詳情</span>
+          <span style="font-size:11px;color:#1877F2">→</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Instagram -->
+    <a href="https://joyousf.github.io/IG-Saleskit/" target="_blank" style="text-decoration:none">
+      <div style="background:var(--white);border-radius:4px;border:1px solid rgba(0,0,0,0.06);overflow:hidden">
+        <div style="height:4px;background:linear-gradient(90deg,#F58529,#DD2A7B,#8134AF,#515BD4)"></div>
+        <div style="padding:18px 18px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <div>
+            <div style="font-size:10px;letter-spacing:0.2em;color:#DD2A7B;font-weight:500;margin-bottom:6px">INSTAGRAM</div>
+            <div style="font-size:16px;font-weight:500;color:var(--ink);margin-bottom:4px">Instagram 經營方案</div>
+            <div style="font-size:12px;color:var(--ink-mute)">帳號代操・貼文設計・限動規劃</div>
+          </div>
+          <div style="width:36px;height:36px;border-radius:50%;background:#FDE8F3;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <span style="font-size:18px">◎</span>
+          </div>
+        </div>
+        <div style="padding:0 18px 14px;display:flex;align-items:center;justify-content:flex-end;gap:4px">
+          <span style="font-size:12px;color:#DD2A7B;font-weight:500">查看方案詳情</span>
+          <span style="font-size:11px;color:#DD2A7B">→</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Threads -->
+    <a href="https://joyousf.github.io/threads-Saleskit/" target="_blank" style="text-decoration:none">
+      <div style="background:var(--white);border-radius:4px;border:1px solid rgba(0,0,0,0.06);overflow:hidden">
+        <div style="height:4px;background:linear-gradient(90deg,#1a1a1a,#4a4a4a)"></div>
+        <div style="padding:18px 18px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <div>
+            <div style="font-size:10px;letter-spacing:0.2em;color:var(--ink);font-weight:500;margin-bottom:6px">THREADS</div>
+            <div style="font-size:16px;font-weight:500;color:var(--ink);margin-bottom:4px">Threads 經營方案</div>
+            <div style="font-size:12px;color:var(--ink-mute)">帳號代操・文字內容・互動經營</div>
+          </div>
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--paper-warm);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <span style="font-size:18px">@</span>
+          </div>
+        </div>
+        <div style="padding:0 18px 14px;display:flex;align-items:center;justify-content:flex-end;gap:4px">
+          <span style="font-size:12px;color:var(--ink);font-weight:500">查看方案詳情</span>
+          <span style="font-size:11px;color:var(--ink)">→</span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+
+</section>
+
+
+<footer>
+  <div class="f-logo">悅心創意 Joyous F</div>
+  <p>joyousf.com</p>
+  <a class="cta-btn" href="https://lin.ee/ZXRGMMo" target="_blank">洽詢合作</a>
+</footer>
+
+<script>
+  function switchTab(btn, sectionId) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(sectionId).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function toggleCard(head) {
+    head.closest('.price-card').classList.toggle('open');
+  }
+</script>
+</body>
+</html>
